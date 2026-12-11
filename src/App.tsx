@@ -1,132 +1,104 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { RotatingTechTools } from './components/RotatingTechTools';
-import { Projects } from './components/Projects';
-import { Contact } from './components/Contact';
-import { Navigation } from './components/Navigation';
-import { CursorFollower } from './components/CursorFollower';
-import { LoadingScreen } from './components/LoadingScreen';
-import Aurora from './components/Aurora';
-import FloatingDockDemo from './components/floating-dock-demo';
-import CurrentlyPlaying from './components/CurrentlyPlaying';
-import { ThemeProvider, useTheme } from './components/ThemeContext';
+/*
+ * THESIS: Each shipped system is a Swiss concert poster that assembles itself; refuses the
+ *   dark-gradient hero + icon-card grid every dev portfolio ships.
+ * OWN-WORLD: Poster paper and press ink, one Chevron Lime (#CDF23E) owning whole regions;
+ *   Geist set huge and tight on a 12-column grid; 1px rules, no shadows, no rounding but pills.
+ * STORY: Visitor sees a name and a one-line claim, watches four AI/commerce systems run as
+ *   diagrams, scans experience and projects, then takes the resume or writes in.
+ * FIRST VIEWPORT: Meta row in four columns; "Saksham" edge to edge; photo at left, "Bhatia"
+ *   right; claim + Resume / Email at right below. Resume also pinned in the nav.
+ * FORM: Swiss Grid in Motion, grounded list position 4 (seed bc8216ff), staging: card-stack
+ *   procession of system posters.
+ */
+import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
+import { useEffect, useState } from 'react';
+import { Contact } from './components/Contact';
+import { Experience } from './components/Experience';
+import { Hero } from './components/Hero';
+import { Loader } from './components/Loader';
+import { Nav } from './components/Nav';
+import { Projects } from './components/Projects';
+import { Stack } from './components/Stack';
+import { Systems } from './components/Systems';
+import { ThemeProvider } from './lib/theme';
 
-function AppContent() {
-  const { isDark } = useTheme();
-  const [isLoading, setIsLoading] = useState(true);
-  const containerRef = useRef<HTMLDivElement>(null);
+function seenIntro() {
+  try {
+    return sessionStorage.getItem('intro') === '1';
+  } catch {
+    return false;
+  }
+}
 
-  // Initialize Lenis smooth scrolling with desktop optimizations
+function useSmoothScroll(enabled: boolean) {
   useEffect(() => {
-    if (isLoading) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    if (!enabled || reduce || coarse) return;
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
-      infinite: false,
-      lerp: 0.05, // Optimized lerp for smoother desktop scrolling
-    });
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    let id = 0;
+    const raf = (t: number) => {
+      lenis.raf(t);
+      id = requestAnimationFrame(raf);
+    };
+    id = requestAnimationFrame(raf);
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
+    // In-page anchors scroll through Lenis, offset by the fixed header.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      const hash = a.getAttribute('href')!;
+      const el = hash === '#top' ? document.body : document.querySelector(hash);
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el as HTMLElement, { offset: hash === '#top' ? 0 : -8, duration: 1.4 });
+      history.replaceState(null, '', hash);
+    };
+    document.addEventListener('click', onClick);
 
     return () => {
+      cancelAnimationFrame(id);
+      document.removeEventListener('click', onClick);
       lenis.destroy();
     };
-  }, [isLoading]);
-
-  const handleLoadingComplete = () => {
-    setIsLoading(false);
-  };
-
-  if (isLoading) {
-    return <LoadingScreen onLoadingComplete={handleLoadingComplete} />;
-  }
-
-  return (
-    <div ref={containerRef} className="relative min-h-screen bg-background overflow-x-hidden">
-      {/* Global Aurora Background */}
-      <div className="fixed inset-0 z-0">
-        <Aurora
-          colorStops={isDark ? ["#3A29FF", "#FF94B4", "#FF3232"] : ["#6366F1", "#8B5CF6", "#EC4899"]}
-          blend={0.5}
-          amplitude={isDark ? 1.0 : 0.6}
-          isDark={isDark}
-        />
-      </div>
-
-      {/* Dark overlay for better content readability */}
-      <div className={`fixed inset-0 ${isDark ? 'bg-black/20' : 'bg-white/10'} z-5`} />
-
-      <CursorFollower />
-
-      <Navigation />
-      
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <RotatingTechTools />
-        <Projects />
-        <CurrentlyPlaying />
-        <Contact />
-      </main>
-
-      {/* Floating Dock Navigation */}
-      <FloatingDockDemo />
-
-      {/* Scroll Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-secondary z-50"
-        style={{ scaleX: 0, transformOrigin: "0%" }}
-        initial={{ scaleX: 0 }}
-      />
-
-      {/* Floating Action Button for Quick Contact */}
-      <motion.div
-        className="fixed bottom-8 right-8 z-40"
-        initial={{ scale: 0, rotate: 180 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ delay: 1.2, type: "spring", stiffness: 200 }}
-      >
-        <motion.button
-          className="w-14 h-14 bg-gradient-to-r from-primary to-accent rounded-full shadow-lg flex items-center justify-center text-white animate-gpu"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={() => {
-            const contactSection = document.querySelector('#contact');
-            if (contactSection) {
-              contactSection.scrollIntoView({ behavior: 'smooth' });
-            }
-          }}
-        >
-          <motion.div
-            animate={{ rotate: [0, 10, -10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            💬
-          </motion.div>
-        </motion.button>
-      </motion.div>
-    </div>
-  );
+  }, [enabled]);
 }
 
 export default function App() {
+  const [showIntro] = useState(() => !seenIntro());
+  const [ready, setReady] = useState(!showIntro);
+  useSmoothScroll(ready);
+
   return (
     <ThemeProvider>
-      <AppContent />
+      <MotionConfig reducedMotion="user">
+        <a href="#work" className="t-label sr-only z-[60] rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          Skip to work
+        </a>
+        {showIntro && (
+          <Loader
+            onDone={() => {
+              try {
+                sessionStorage.setItem('intro', '1');
+              } catch {
+                /* ignore */
+              }
+              setReady(true);
+            }}
+          />
+        )}
+        <Nav ready={ready} />
+        <main>
+          <Hero ready={ready} />
+          <Systems />
+          <Experience />
+          <Projects />
+          <Stack />
+          <Contact />
+        </main>
+      </MotionConfig>
     </ThemeProvider>
   );
 }
