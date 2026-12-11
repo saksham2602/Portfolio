@@ -2,13 +2,30 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000000' rx='12'/><text x='50' y='70' font-family='Arial, sans-serif' font-size='65' font-weight='bold' text-anchor='middle' fill='white'>S</text><circle cx='25' cy='25' r='3' fill='white' opacity='0.6'/><circle cx='75' cy='75' r='3' fill='white' opacity='0.6'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Saksham's Portfolio</title>
-    <meta name="description" content="Saksham's professional portfolio showcasing skills, projects, and experience" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Saksham Bhatia — AI systems & full-stack developer</title>
+    <meta name="description" content="Saksham Bhatia builds production AI: candidate sourcing, a RAG support agent and AI interview proctoring for an AI hiring platform, plus full-stack products in Next.js, NestJS and PostgreSQL." />
+    <meta name="theme-color" content="#F0F0ED" />
+    <meta property="og:title" content="Saksham Bhatia — AI systems & full-stack developer" />
+    <meta property="og:description" content="Production AI and full-stack products. Available for full-time roles and freelance work." />
+    <meta property="og:image" content="/profile-pic.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
-</html> 
+</html>

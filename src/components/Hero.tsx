@@ -1,186 +1,119 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import { ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
-import { MagneticButton } from './MagneticButton';
+import { profile } from '../data/content';
+import { EASE, GridLines, Lines, Magnetic, Roll, useIST } from './motion';
 
-export function Hero() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
+function Meta({ label, value, delay, ready, className = '' }: { label: string; value: string; delay: number; ready: boolean; className?: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={`t-label ${className}`}
+      initial={reduce ? false : { opacity: 0, y: 10 }}
+      animate={ready ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: 0.7, ease: EASE, delay }}
+    >
+      <div className="text-soft">{label}</div>
+      <div>{value}</div>
+    </motion.div>
+  );
+}
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.2,
-        staggerChildren: 0.15
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 30,
-      scale: 0.95
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring",
-        damping: 20,
-        stiffness: 80,
-        duration: 0.8
-      }
-    }
-  };
-
-  const nameVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 40,
-      scale: 0.9
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring",
-        damping: 15,
-        stiffness: 60,
-        duration: 1.2
-      }
-    }
-  };
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      const yOffset = -80;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      
-      window.scrollTo({
-        top: y,
-        behavior: 'smooth'
-      });
-    }
-  };
+export function Hero({ ready }: { ready: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const time = useIST();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const nameShift = useTransform(scrollYProgress, [0, 1], ['0%', '-18%']);
+  const lastShift = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
 
   return (
-    <motion.section
-      id="home"
-      ref={sectionRef}
-      className="min-h-screen flex items-center justify-center relative overflow-hidden"
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-    >
-      <motion.div
-        className="container mx-auto px-6 text-center relative z-20"
-        variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-      >
-        <motion.div className="p-8 md:p-12">
-          {/* Name Section */}
-          <motion.div variants={nameVariants} className="mb-8">
-            <h1 className="text-6xl md:text-8xl lg:text-9xl">
-              <span className="inline-block aurora-silver-white-text animate-gpu">
-                Saksham
-              </span>
-              <span className="inline-block ml-4 aurora-silver-white-text animate-gpu">
-                Bhatia
-              </span>
-            </h1>
-          </motion.div>
+    <section ref={ref} id="top" className="px-frame relative pb-section pt-[calc(var(--nav-h)+28px)]">
+      <GridLines show={ready} />
+      <div className="relative">
+      <div className="grid-12 gap-y-5 border-b border-rule pb-6">
+        <Meta className="col-span-2 md:col-span-3" label="Software developer" value="AI systems & full-stack" delay={0.55} ready={ready} />
+        <Meta className="col-span-2 md:col-span-3" label="Now" value="Unberry, AI hiring platform" delay={0.62} ready={ready} />
+        <Meta className="col-span-2 md:col-span-3" label="Based in India" value={time} delay={0.69} ready={ready} />
+        <Meta className="col-span-2 md:col-span-3 md:text-right" label="Available for" value="Full-time roles & freelance" delay={0.76} ready={ready} />
+      </div>
 
-          {/* Title Section */}
-          <motion.div variants={itemVariants} className="mb-8">
-            <div className="text-xl md:text-2xl lg:text-3xl text-black dark:text-gray-300">
-              <span className="inline-block">
-                Software
-              </span>
-              <span className="inline-block ml-2">
-                Developer
-              </span>
-            </div>
-          </motion.div>
+      <h1 className="t-display t-hero mt-[clamp(20px,3vw,44px)]" aria-label={profile.name}>
+        <motion.span className="block" style={reduce ? undefined : { x: nameShift }}>
+          <Lines lines={[profile.first]} immediate={ready} delay={0.05} />
+        </motion.span>
+      </h1>
 
-          {/* Description Section */}
-          <motion.div variants={itemVariants} className="mb-12">
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              I build web applications and AI solutions that solve real problems. 
-              From voice assistants to video calling apps, I enjoy creating useful tools that people actually use.
-            </p>
-          </motion.div>
+      <div className="grid-12 mt-[clamp(10px,1.5vw,24px)] gap-y-8">
+        <motion.figure
+          className="relative col-span-2 col-start-3 aspect-[3/4] overflow-hidden bg-ink/10 md:col-span-3 md:col-start-1 md:row-span-2"
+          initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
+          animate={ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
+          transition={{ duration: 1.2, ease: EASE, delay: 0.25 }}
+        >
+          <motion.img
+            src={profile.photo}
+            alt="Saksham Bhatia"
+            className="h-full w-full object-cover grayscale transition-[filter] duration-700 hover:grayscale-0"
+            style={reduce ? undefined : { scale: photoScale }}
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption className="t-data absolute bottom-2 left-2 bg-paper px-1.5 py-0.5 text-ink">SB / 2026</figcaption>
+        </motion.figure>
 
-          {/* Buttons Section */}
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <MagneticButton 
-              variant="outline"
-              size="lg" 
-              className="relative overflow-hidden group bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 border-0 animate-gpu"
-              onClick={() => scrollToSection('#projects')}
-              magneticStrength={0.4}
-            >
-              <span className="relative z-10">View My Work</span>
-            </MagneticButton>
-            
-            <MagneticButton 
-              variant="outline" 
-              size="lg"
-              className="group bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 border-0 animate-gpu"
-              onClick={() => scrollToSection('#contact')}
-              magneticStrength={0.3}
-            >
-              <Mail className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform" />
-              Get In Touch
-            </MagneticButton>
-          </motion.div>
+        <div className="t-display t-hero order-first col-span-4 self-start pr-[0.055em] text-right md:order-none md:col-span-9" aria-hidden>
+          <motion.span className="block" style={reduce ? undefined : { x: lastShift }}>
+            <Lines lines={[profile.last]} immediate={ready} delay={0.14} />
+          </motion.span>
+        </div>
 
-          {/* Social Links Section */}
-          <motion.div variants={itemVariants} className="flex gap-6 justify-center mb-12">
-            {[
-              { icon: Github, href: "https://github.com/saksham2602", color: 'hover:text-green-400' },
-              { icon: Linkedin, href: "https://www.linkedin.com/in/saksham-bhatia-932aba25a/", color: 'hover:text-blue-400' },
-              { icon: Mail, href: "mailto:bhatiasaksham26@gmail.com", color: 'hover:text-red-400' }
-            ].map((social, index) => (
-              <motion.a
-                key={index}
-                href={social.href}
-                className={`p-3 rounded-full bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 transition-all duration-300 ${social.color} group border-0 animate-gpu`}
-                whileHover={{ 
-                  scale: 1.1,
-                  y: -2
-                }}
-                whileTap={{ scale: 0.95 }}
+        <div className="col-span-4 md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-6">
+          <Lines
+            as="p"
+            className="t-title max-w-[46ch]"
+            immediate={ready}
+            delay={0.45}
+            stagger={0.05}
+            lines={[
+              <>
+                I build production AI for a hiring platform: candidate sourcing, a support agent that replaced
+                Freshchat, and interview proctoring. <span className="text-soft">Full-stack too.</span>
+              </>,
+            ]}
+          />
+          <motion.div
+            className="mt-7 flex flex-wrap items-center gap-3"
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={ready ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.85 }}
+          >
+            <Magnetic>
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noreferrer"
+                className="roll-host t-label inline-flex h-12 items-center rounded-full bg-signal px-6 text-black transition-transform active:scale-[0.97]"
               >
-                <social.icon className="w-6 h-6 group-hover:scale-110 transition-transform" />
-              </motion.a>
-            ))}
-          </motion.div>
-
-          {/* Scroll Indicator */}
-          <motion.div variants={itemVariants}>
-            <motion.button
-              onClick={() => scrollToSection('#about')}
-              className="p-2 rounded-full bg-black/5 dark:bg-white/5 backdrop-blur-sm border-0 hover:bg-black/10 dark:hover:bg-white/10 transition-all duration-300 animate-gpu"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <motion.div
-                animate={{ y: [0, 3, 0] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                <Roll text="Download resume" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={`mailto:${profile.email}`}
+                className="roll-host t-label inline-flex h-12 items-center rounded-full border border-ink px-6 transition-colors hover:bg-ink hover:text-paper active:scale-[0.97]"
               >
-                <ChevronDown className="w-6 h-6 text-black dark:text-white" />
-              </motion.div>
-            </motion.button>
+                <Roll text="Email me" />
+              </a>
+            </Magnetic>
+            <a href="#work" className="roll-host t-label ml-2 inline-flex items-center gap-2 text-soft hover:text-ink">
+              <Roll text="See the work" />
+              <span aria-hidden>↓</span>
+            </a>
           </motion.div>
-        </motion.div>
-      </motion.div>
-    </motion.section>
+        </div>
+      </div>
+      </div>
+    </section>
   );
 }
