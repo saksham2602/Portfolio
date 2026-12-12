@@ -54,7 +54,7 @@ export function Projects() {
       <h2 id="projects-title" className="t-display mb-8 md:mb-12">
         <Lines lines={['Side', 'projects']} stagger={0.09} />
       </h2>
-      <p className="t-label mb-4 text-soft">Built outside work: agents, computer vision, real-time video and a storefront.</p>
+      <p className="t-label mb-4 text-soft">Built outside work: a 3D product site, agents, computer vision, real-time video and a storefront.</p>
 
       <ul className="border-t border-ink" onMouseLeave={() => setHovered(null)}>
         {projects.map((p, i) => {
