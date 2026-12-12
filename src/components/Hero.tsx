@@ -33,7 +33,7 @@ export function Hero({ ready }: { ready: boolean }) {
       <div className="relative">
       <div className="grid-12 gap-y-5 border-b border-rule pb-6">
         <Meta className="col-span-2 md:col-span-3" label="Software developer" value="AI systems & full-stack" delay={0.55} ready={ready} />
-        <Meta className="col-span-2 md:col-span-3" label="Now" value="Unberry, AI hiring platform" delay={0.62} ready={ready} />
+        <Meta className="col-span-2 md:col-span-3" label="Building" value="AI agents & web products" delay={0.62} ready={ready} />
         <Meta className="col-span-2 md:col-span-3" label="Based in India" value={time} delay={0.69} ready={ready} />
         <Meta className="col-span-2 md:col-span-3 md:text-right" label="Available for" value="Full-time roles & freelance" delay={0.76} ready={ready} />
       </div>
@@ -77,8 +77,8 @@ export function Hero({ ready }: { ready: boolean }) {
             stagger={0.05}
             lines={[
               <>
-                I build production AI for a hiring platform: candidate sourcing, a support agent that replaced
-                Freshchat, and interview proctoring. <span className="text-soft">Full-stack too.</span>
+                I build AI that ships: support agents, search and matching, voice and vision, plus the full-stack
+                apps around them. <span className="text-soft">Bring me the problem.</span>
               </>,
             ]}
           />
