@@ -139,6 +139,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'HG-1 by Meniscus',
+    year: '2026',
+    kind: 'Concept launch site for a controller modelled in code, driven live by your own gamepad',
+    stack: ['three.js', 'React Three Fiber', 'Gamepad API', 'WebGL shaders'],
+    image: '/hg1-meniscus.jpg',
+    href: 'https://hg1-meniscus.vercel.app',
+    repo: 'https://github.com/saksham2602/meniscus-hg1',
+  },
+  {
     name: 'Tarunya',
     year: '2026',
     kind: 'Custom storefront, accounts and admin for a family clothing label',
