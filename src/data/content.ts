@@ -139,6 +139,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'Margin',
+    year: '2026',
+    kind: 'AI reader that cites the exact sentence behind every answer, by text or voice',
+    stack: ['React 19', 'Gemini API', 'Groq Whisper + Orpheus', 'pdf.js'],
+    image: '/margin-reader.jpg',
+    href: 'https://readwithmargin.vercel.app',
+    repo: 'https://github.com/saksham2602/margin',
+  },
+  {
     name: 'HG-1 by Meniscus',
     year: '2026',
     kind: 'Concept launch site for a controller modelled in code, driven live by your own gamepad',
