@@ -100,8 +100,8 @@ export function Systems() {
         </h2>
         <Rise className="col-span-4 self-end md:col-span-4" delay={0.15}>
           <p className="max-w-[40ch]">
-            Four systems from the last year, three of them at Unberry. The diagrams are illustrations of how each one works,
-            not screenshots of company software.
+            Four systems I have built and shipped. The same patterns fit any product. The diagrams are illustrations of how
+            each one works, not screenshots of client software.
           </p>
         </Rise>
       </div>

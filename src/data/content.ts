@@ -31,11 +31,11 @@ export interface System {
 export const systems: System[] = [
   {
     id: 'sourcing',
-    where: 'Unberry',
+    where: 'Recruiting',
     when: '2026',
     title: ['AI candidate', 'sourcing'],
     summary:
-      'Built the ATS sourcing subsystem in a one-day internal hackathon, then grew it into LLM-powered auto-sourcing. A recruiter previews who would be added, refreshed or invited before anything is written, and the run finishes in the background.',
+      'Built in a one-day hackathon, then grown into LLM-powered auto-sourcing. A recruiter previews who would be added, refreshed or invited before anything is written, and the run finishes in the background.',
     facts: [
       { value: '4,600+', label: 'lines in a one-day hackathon, across 37 files' },
       { value: '200', label: 'max candidates per background run' },
@@ -45,11 +45,11 @@ export const systems: System[] = [
   },
   {
     id: 'support',
-    where: 'Unberry',
+    where: 'Customer support',
     when: '2026',
-    title: ['Support agent', 'that replaced Freshchat'],
+    title: ['AI support agent', 'with a human fallback'],
     summary:
-      'An in-house AI support platform across 4 products: NestJS + Prisma backend, a React 19 agent console, and a chat widget published to npm. Every question takes the cheapest layer that can answer it, and anything uncertain goes to a human.',
+      'A complete AI support platform serving 4 products: NestJS + Prisma backend, a React 19 agent console, and a chat widget published to npm. Every question takes the cheapest layer that can answer it, and anything uncertain goes to a human.',
     facts: [
       { value: '25', label: 'REST endpoints + a Socket.IO real-time gateway' },
       { value: '1024-d', label: 'embeddings in pgvector for retrieval' },
@@ -59,7 +59,7 @@ export const systems: System[] = [
   },
   {
     id: 'interview',
-    where: 'Unberry',
+    where: 'Voice AI',
     when: '2026',
     title: ['AI interviewer', '& proctoring'],
     summary:
@@ -72,7 +72,7 @@ export const systems: System[] = [
   },
   {
     id: 'commerce',
-    where: 'Ridipt Technologies',
+    where: 'E-commerce',
     when: '2025–26',
     title: ['Prakritify', 'healthcare commerce'],
     summary:
@@ -139,6 +139,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'Tarunya',
+    year: '2026',
+    kind: 'Custom storefront, accounts and admin for a family clothing label',
+    stack: ['Next.js 16', 'Express', 'Prisma', 'PostgreSQL'],
+    image: '/tarunya-store.jpg',
+    href: 'https://tarunya-store.vercel.app',
+  },
+  {
     name: 'LinkedIn AI Agent',
     year: '2026',
     kind: 'LangGraph agent, 10+ nodes, LLM-as-judge on 5 metrics',
@@ -162,14 +170,6 @@ export const projects: Project[] = [
     image: '/Screenshot 2025-07-27 125746.png',
     href: 'https://webrtc-frontend-yduf.onrender.com/',
     repo: 'https://github.com/saksham2602/ConnectLive',
-  },
-  {
-    name: 'Tarunya',
-    year: '',
-    kind: 'Shopify storefront for a family clothing brand',
-    stack: ['Shopify', 'Liquid', 'Payments'],
-    image: '/Screenshot 2025-07-27 123017.png',
-    status: 'Offline',
   },
   {
     name: 'Green Thumb',
@@ -203,6 +203,6 @@ export const services = [
   {
     title: 'Storefronts',
     proof: { label: 'See Tarunya', href: '#projects' },
-    body: 'Shopify and custom commerce: themes, catalogues, checkout and payment gateway integration.',
+    body: 'Custom storefronts and Shopify: catalogues, customer accounts, checkout, payment gateways, and the admin to run it all.',
   },
 ];
