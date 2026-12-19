@@ -127,6 +127,10 @@ export const experience: Role[] = [
 
 export interface Project {
   name: string;
+  /** Used at poster size in the reel. */
+  short?: string;
+  /** Gets a full screen in the reel. Needs an image and a live link. */
+  featured?: boolean;
   year: string;
   kind: string;
   stack: string[];
@@ -140,6 +144,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'Margin',
+    featured: true,
     year: '2026',
     kind: 'AI reader that cites the exact sentence behind every answer, by text or voice',
     stack: ['React 19', 'Gemini API', 'Groq Whisper + Orpheus', 'pdf.js'],
@@ -149,6 +154,8 @@ export const projects: Project[] = [
   },
   {
     name: 'HG-1 by Meniscus',
+    short: 'HG-1',
+    featured: true,
     year: '2026',
     kind: 'Concept launch site for a controller modelled in code, driven live by your own gamepad',
     stack: ['three.js', 'React Three Fiber', 'Gamepad API', 'WebGL shaders'],
@@ -158,6 +165,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Tarunya',
+    featured: true,
     year: '2026',
     kind: 'Custom storefront, accounts and admin for a family clothing label',
     stack: ['Next.js 16', 'Express', 'Prisma', 'PostgreSQL'],

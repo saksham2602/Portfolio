@@ -134,7 +134,7 @@ Restrained ground with one committed signal: lime owns whole regions when it app
 **Character:** a neo-grotesk set very tight and very large, Swiss in posture, with a contemporary engineering finish that ties it to the Vercel lineage Skiper comes from.
 
 ### Hierarchy
-- **Display** (700, clamp(4.5rem, 19vw, 19rem), 0.82): the contact closer. The hero name and loader counter use the Hero step, clamp(4.5rem, 22vw, 26rem), so the name runs edge to edge. Exceeds the 6rem floor on purpose: the poster form is native to giant lettering.
+- **Display** (700, clamp(4.5rem, 19vw, 19rem), 0.82): the contact closer. The loader counter uses the Hero step, clamp(4.5rem, 22vw, 26rem). The hero name is drawn, not set (see Name block), and fills whatever space the first viewport leaves it. The project reel uses the Reel step, clamp(9rem, min(33vw, 62svh), 40rem), dropping to 34svh on phones held sideways. Exceeds the 6rem floor on purpose: the poster form is native to giant lettering.
 - **Headline** (650, clamp(2.5rem, 6.5vw, 6rem), 0.92): section and system titles.
 - **Subhead** (650, clamp(2.25rem, 4.6vw, 4.5rem), 0.95): system titles, company names, project names, the Experience heading.
 - **Readout** (650, clamp(1.75rem, 3vw, 2.75rem), 1.05): the contact email and the big numbers inside diagrams.
@@ -166,7 +166,9 @@ Square by default (0px). The pill radius is reserved for interactive controls: b
 - **Status pill (dynamic island):** ink pill with a pulsing lime dot; expands with a layout spring (stiffness 380, damping 30) to show availability and live IST time.
 - **Theme toggle:** a split circle; switching runs a View Transition clip-path circle from the button, 0.7s.
 - **System panel:** ink panel, sticky, 12-column inner grid: text in columns 1–5, live diagram in 6–12.
-- **Project row:** headline-size title, year and stack in data type, 1px rule between rows; on pointer devices a cursor-following preview reveals through clip-path.
+- **Name block:** the hero name as one block: SAKSHAM over BHATIA, drawn as vector capitals in `src/lib/letters.ts` with Geist Bold proportions, so a letter can take any height and its strokes keep their thickness. The two lines share a seam that follows the pointer, or a slow wave when left alone. The photo sits at lower left as another letter and keeps the face in frame. Reduced motion shows one still pose.
+- **Project reel:** the three projects marked `featured`, one per screen, on black, lime, then paper. The name travels behind the screenshot (above it on portrait screens). A bar fills as you keep scrolling, then the next project opens through the middle. Tabbing to a hidden project scrolls to it. Reduced motion stacks the three panels.
+- **Project row:** the remaining projects, under "Also built": headline-size title, year and stack in data type, 1px rule between rows; on pointer devices a cursor-following preview reveals through clip-path.
 - **Line reveal:** each line masked vertically (overflow-y: clip), translating from 105% to 0 with 0.07s stagger, 0.95s, ease [0.22, 1, 0.36, 1].
 - **Block rise:** body blocks fade and rise 24px, 0.8s. No blur.
 - **Grid hairlines:** the 12 columns (4 on phones) drawn as 1px rules behind the hero and the Systems header, scaling in from the top with a 0.035s stagger before the type lands.

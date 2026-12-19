@@ -2,6 +2,10 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } 
 import { useState } from 'react';
 import { projects, profile, type Project } from '../data/content';
 import { EASE, Lines, Roll } from './motion';
+import { Reel } from './Reel';
+
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
 
 /** Typographic stand-in for projects without a screenshot. */
 function TypePreview({ p }: { p: Project }) {
@@ -20,7 +24,7 @@ export function Projects() {
   const reduce = useReducedMotion();
   const x = useSpring(useMotionValue(0), { stiffness: 260, damping: 28, mass: 0.5 });
   const y = useSpring(useMotionValue(0), { stiffness: 260, damping: 28, mass: 0.5 });
-  const current = hovered !== null ? projects[hovered] : null;
+  const current = hovered !== null ? others[hovered] : null;
 
   // Places the preview beside the pointer, kept inside the viewport. When the preview is
   // hidden it jumps there, so it never flies in from the corner (e.g. when the wheel
@@ -45,19 +49,25 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="px-frame pt-section"
+      className="pt-section"
       onPointerMove={(e) => {
         if (e.pointerType !== 'mouse') return;
         place(e.clientX, e.clientY, hovered === null);
       }}
     >
-      <h2 id="projects-title" className="t-display mb-8 md:mb-12">
-        <Lines lines={['Side', 'projects']} stagger={0.09} />
-      </h2>
-      <p className="t-label mb-4 text-soft">Built outside work: an AI reader, a 3D product site, agents, computer vision, real-time video and a storefront.</p>
+      <div className="px-frame">
+        <h2 id="projects-title" className="t-display mb-8 md:mb-12">
+          <Lines lines={['Side', 'projects']} stagger={0.09} />
+        </h2>
+        <p className="t-label mb-8 text-soft">Built outside work: an AI reader, a 3D product site, a storefront, agents, computer vision and real-time video.</p>
+      </div>
 
+      <Reel items={featured} />
+
+      <div className="px-frame pt-[clamp(64px,8vw,120px)]">
+      <h3 className="t-title mb-5">Also built</h3>
       <ul className="border-t border-ink" onMouseLeave={() => setHovered(null)}>
-        {projects.map((p, i) => {
+        {others.map((p, i) => {
           const dim = hovered !== null && hovered !== i;
           const primary = p.href ?? p.repo;
           return (
@@ -116,6 +126,7 @@ export function Projects() {
         <a href={profile.links[0].href} target="_blank" rel="noreferrer" className="roll-host t-label inline-flex h-11 items-center rounded-full border border-ink px-5 hover:bg-ink hover:text-paper">
           <Roll text="All repositories" />
         </a>
+      </div>
       </div>
 
       {/* Cursor-following preview, pointer devices only. */}

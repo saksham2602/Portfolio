@@ -94,6 +94,17 @@
     line-height: 0.82;
     letter-spacing: -0.055em;
   }
+  .t-reel {
+    font-weight: 700;
+    font-size: clamp(9rem, min(33vw, 62svh), 40rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .t-reel {
+      font-size: 34svh;
+    }
+  }
   .t-headline {
     font-weight: 650;
     font-size: clamp(2.5rem, 6.5vw, 6rem);

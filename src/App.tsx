@@ -5,8 +5,9 @@
  *   Geist set huge and tight on a 12-column grid; 1px rules, no shadows, no rounding but pills.
  * STORY: Visitor sees a name and a one-line claim, watches four AI/commerce systems run as
  *   diagrams, scans experience and projects, then takes the resume or writes in.
- * FIRST VIEWPORT: Meta row in four columns; "Saksham" edge to edge; photo at left, "Bhatia"
- *   right; claim + Resume / Email at right below. Resume also pinned in the nav.
+ * FIRST VIEWPORT: Meta row in four columns; "SAKSHAM" over "BHATIA" as one block of stretching
+ *   capitals that share a seam, photo set in as a letter at lower left; claim left, Email /
+ *   Resume right below. Resume also pinned in the nav.
  * FORM: Swiss Grid in Motion, grounded list position 4 (seed bc8216ff), staging: card-stack
  *   procession of system posters.
  */
