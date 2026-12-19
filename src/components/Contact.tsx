@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useState, type FormEvent } from 'react';
-import { profile, services } from '../data/content';
-import { EASE, Lines, Magnetic, Rise, Roll, useIST } from './motion';
+import { profile } from '../data/content';
+import { EASE, Lines, Magnetic, Roll, useIST } from './motion';
 
 const FORM_ENDPOINT = 'https://formspree.io/f/mzzvrkna';
 
@@ -112,31 +112,6 @@ export function Contact() {
   const time = useIST();
   return (
     <>
-      <section aria-labelledby="clients-title" className="px-frame pt-section">
-        <div className="grid-12 gap-y-10 border-t border-ink pt-8">
-          <div className="col-span-4 md:col-span-3">
-            <h2 id="clients-title" className="t-subhead">
-              <Lines lines={['Need it', 'built?']} />
-            </h2>
-            <a
-              href="#contact"
-              className="roll-host t-label mt-8 inline-flex h-11 items-center rounded-full bg-signal px-5 text-black transition-transform active:scale-[0.97]"
-            >
-              <Roll text="Start a project" />
-            </a>
-          </div>
-          {services.map((s, i) => (
-            <Rise key={s.title} className="col-span-4 flex flex-col md:col-span-3" delay={i * 0.07}>
-              <h3 className="t-title border-b border-ink pb-3">{s.title}</h3>
-              <p className="mt-4 max-w-[40ch] text-soft">{s.body}</p>
-              <a href={s.proof.href} {...(s.proof.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="t-label mt-5 underline decoration-rule underline-offset-4 hover:decoration-ink">
-                {s.proof.label}
-              </a>
-            </Rise>
-          ))}
-        </div>
-      </section>
-
       <section id="contact" aria-labelledby="contact-title" className="px-frame pt-section">
         <h2 id="contact-title" className="t-display">
           <Lines lines={['Let’s', 'build it.']} stagger={0.09} />

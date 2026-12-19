@@ -91,7 +91,7 @@ export function Systems() {
   const { scrollYProgress } = useScroll({ target: stackRef, offset: ['start start', 'end end'] });
 
   return (
-    <section id="work" aria-labelledby="work-title" className="on-signal bg-signal text-black">
+    <section id="work" aria-labelledby="work-title" className="on-signal relative z-10 bg-signal text-black motion-safe:-mt-[38svh]">
       <div className="relative">
       <GridLines tone="rgb(13 13 12 / 0.12)" />
       <div className="px-frame grid-12 relative gap-y-8 pb-14 pt-section">

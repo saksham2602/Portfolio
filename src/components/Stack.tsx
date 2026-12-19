@@ -25,17 +25,16 @@ function Row({ words, reverse = false }: { words: string[]; reverse?: boolean })
   );
 }
 
+/** The tools running past at headline size, then the same list by group, to read. */
 export function Stack() {
   const ai = stack['AI & LLMs'];
   const rest = [...stack.Frontend, ...stack['Backend & data']];
 
   return (
     <section aria-labelledby="stack-title" className="pt-section">
-      <div className="px-frame grid-12 mb-10 gap-y-6">
-        <h2 id="stack-title" className="t-headline col-span-4 md:col-span-8">
-          <Lines lines={['Tools I ship with']} />
-        </h2>
-      </div>
+      <h2 id="stack-title" className="px-frame t-headline mb-10">
+        <Lines lines={['Tools I ship with']} />
+      </h2>
 
       <div className="t-headline border-y border-ink py-3 !leading-[1.05]">
         <Row words={ai} />
@@ -44,20 +43,14 @@ export function Stack() {
         </div>
       </div>
 
-      <div className="px-frame grid-12 mt-12 gap-y-10">
+      <dl className="px-frame mt-8 md:mt-10">
         {Object.entries(stack).map(([group, items], i) => (
-          <Rise key={group} className="col-span-2 md:col-span-3" delay={i * 0.06}>
-            <h3 className="t-label border-b border-ink pb-2 font-semibold">{group}</h3>
-            <ul className="mt-3 space-y-1.5">
-              {items.map((t) => (
-                <li key={t} className="t-label text-soft">
-                  {t}
-                </li>
-              ))}
-            </ul>
+          <Rise key={group} delay={i * 0.06} className="grid-12 gap-y-2 border-b border-rule py-4 last:border-b-0 md:py-5">
+            <dt className="col-span-4 font-semibold md:col-span-3">{group}</dt>
+            <dd className="col-span-4 text-soft md:col-span-9">{items.join(', ')}</dd>
           </Rise>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }

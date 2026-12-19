@@ -218,16 +218,19 @@ export const stack = {
 export const services = [
   {
     title: 'AI features',
+    poster: 'AI FEATURES', // set in the capitals of lib/letters.ts
     proof: { label: 'See the AI systems', href: '#work' },
     body: 'Support agents, RAG over your own documents, LLM matching and scoring, speech-to-text. With guardrails, a human fallback, and a provider you can swap.',
   },
   {
     title: 'Full-stack products',
+    poster: 'FULL-STACK',
     proof: { label: 'See Prakritify', href: '#work' },
     body: 'Next.js and NestJS apps on Prisma and PostgreSQL, from schema to deploy: auth, payments, dashboards, real-time.',
   },
   {
     title: 'Storefronts',
+    poster: 'STOREFRONTS',
     proof: { label: 'See Tarunya', href: '#projects' },
     body: 'Custom storefronts and Shopify: catalogues, customer accounts, checkout, payment gateways, and the admin to run it all.',
   },

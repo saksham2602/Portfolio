@@ -7,7 +7,8 @@
  *   diagrams, scans experience and projects, then takes the resume or writes in.
  * FIRST VIEWPORT: Meta row in four columns; "SAKSHAM" over "BHATIA" as one block of stretching
  *   capitals that share a seam, photo set in as a letter at lower left; claim left, Email /
- *   Resume right below. Resume also pinned in the nav.
+ *   Resume right below. Resume also pinned in the nav. Scrolling flies through the A of BHATIA,
+ *   past "AI THAT WORKS", into the lime of the work section.
  * FORM: Swiss Grid in Motion, grounded list position 4 (seed bc8216ff), staging: card-stack
  *   procession of system posters.
  */
@@ -19,6 +20,7 @@ import { Experience } from './components/Experience';
 import { Hero } from './components/Hero';
 import { Loader } from './components/Loader';
 import { Nav } from './components/Nav';
+import { Offer } from './components/Offer';
 import { Projects } from './components/Projects';
 import { Stack } from './components/Stack';
 import { Systems } from './components/Systems';
@@ -54,7 +56,12 @@ function useSmoothScroll(enabled: boolean) {
       const el = hash === '#top' ? document.body : document.querySelector(hash);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: hash === '#top' ? 0 : -8, duration: 1.4 });
+      // From the hero to the work is the flight through the name: take it slowly enough to see.
+      const flight = hash === '#work' && scrollY < innerHeight;
+      lenis.scrollTo(el as HTMLElement, {
+        offset: hash === '#top' ? 0 : -8,
+        ...(flight ? { duration: 3, easing: (t: number) => t * t * (3 - 2 * t) } : { duration: 1.4 }),
+      });
       history.replaceState(null, '', hash);
     };
     document.addEventListener('click', onClick);
@@ -75,7 +82,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
-        <a href="#work" className="t-label sr-only z-[60] rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#work" className="t-label sr-only z-[60] rounded-full bg-ink text-paper focus:not-sr-only focus:fixed focus:px-4 focus:py-2 focus:left-4 focus:top-4">
           Skip to work
         </a>
         {showIntro && (
@@ -97,6 +104,7 @@ export default function App() {
           <Experience />
           <Projects />
           <Stack />
+          <Offer />
           <Contact />
         </main>
       </MotionConfig>
